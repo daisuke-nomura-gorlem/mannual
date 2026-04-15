@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEΛΙΟΣ 2025 インターフェース編 マニュアル</title>
+    <style>
+        :root {
+            --header-bg: #1e3a5f;
+            --header-text: #ffffff;
+            --sidebar-bg: #f4f7f6;
+            --sidebar-border: #dcdcdc;
+            --content-bg: #ffffff;
+            --text-main: #333333;
+            --link-color: #1e3a5f;
+            --h2-bg: #eef2f5;
+            --h2-border: #1e3a5f;
+            --h3-color: #2980b9;
+            --alert-bg: #fff3cd;
+            --alert-border: #ffeeba;
+            --alert-text: #856404;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Sidebar Navigation */
+        nav.sidebar {
+            position: absolute;
+            top: 60px;
+            bottom: 0;
+            left: 0;
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        nav.sidebar ul {
+            list-style: none;
+        }
+
+        nav.sidebar ul li {
+            margin-bottom: 8px;
+        }
+
+        nav.sidebar ul li.chapter {
+            font-weight: bold;
+            margin-top: 15px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        nav.sidebar a {
+            text-decoration: none;
+            color: var(--link-color);
+            font-size: 14px;
+            display: block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        nav.sidebar a:hover {
+            background-color: #dce4e8;
+        }
+
+        /* Main Content */
+        main.content {
+            position: absolute;
+            top: 60px;
+            bottom: 0;
+            left: 300px;
+            right: 0;
+            background-color: var(--content-bg);
+            overflow-y: auto;
+            padding: 40px;
+            scroll-behavior: smooth;
+        }
+
+        .document-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cover-page {
+            text-align: center;
+            padding: 50px 0;
+            border-bottom: 2px solid var(--sidebar-border);
+            margin-bottom: 40px;
+        }
+
+        .cover-page h1 {
+            font-size: 32px;
+            color: var(--header-bg);
+            margin-bottom: 10px;
+        }
+
+        .cover-page h2 {
+            font-size: 24px;
+            color: #666;
+            background: none;
+            border: none;
+            padding: 0;
+            margin-top: 0;
+        }
+
+        .attention-box {
+            background-color: #fdfdfd;
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            background-color: var(--h2-bg);
+            color: var(--text-main);
+            border-left: 6px solid var(--h2-border);
+            padding: 10px 15px;
+            font-size: 22px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--h3-color);
+            border-bottom: 1px solid var(--h3-color);
+            padding-bottom: 5px;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul.content-list {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        ul.content-list li {
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--sidebar-bg);
+            font-weight: bold;
+        }
+
+        .alert {
+            background-color: var(--alert-bg);
+            border-left: 5px solid var(--alert-text);
+            color: var(--alert-text);
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 20px;
+            border-top: 1px solid var(--sidebar-border);
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav.sidebar {
+                display: none;
+            }
+            main.content {
+                left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ΗΕΛΙΟΣ 2025 BUILDING ESTIMATION SYSTEM</h1>
+    </header>
+
+    <nav class="sidebar">
+        <ul>
+            <li class="chapter"><a href="#cover">表紙・注意書き</a></li>
+            <li class="chapter"><a href="#ch1">第1章 概要</a></li>
+            <li><a href="#sec1-1">1.1 インターフェースの概要</a></li>
+            
+            <li class="chapter"><a href="#ch2">第2章 CSV形式</a></li>
+            <li><a href="#sec2-1">2.1 躯体 CSV出力変換</a></li>
+            <li><a href="#sec2-2">2.2 鉄骨 CSV出力変換</a></li>
+            <li><a href="#sec2-3">2.3 仕上 CSV出力変換</a></li>
+            <li><a href="#sec2-4">2.4 建具 CSV出力変換</a></li>
+            <li><a href="#sec2-5">2.5 汎用 CSV出力変換</a></li>
+            <li><a href="#sec2-6">2.6 工種別/部分別明細 CSV出力</a></li>
+            <li><a href="#sec2-7">2.7 BCS形式・BCS互換形式</a></li>
+            <li><a href="#sec2-8">2.8 RIBC形式出力</a></li>
+            <li><a href="#sec2-9">2.9 差分集計</a></li>
+
+            <li class="chapter"><a href="#ch3">第3章 Excel形式</a></li>
+            <li><a href="#sec3-1">3.1 工種別明細 Excel形式出力・入力</a></li>
+            <li><a href="#sec3-3">3.3 定尺換算出力変換</a></li>
+            <li><a href="#sec3-4">3.4 仕上表入力変換</a></li>
+
+            <li class="chapter"><a href="#ch4">第4章 IFC形式</a></li>
+            <li><a href="#sec4">IFC・BIM連携について</a></li>
+
+            <li class="chapter"><a href="#ch5">第5章 ST-Bridge形式</a></li>
+            <li><a href="#sec5">ST-Bridge・構造計算連携について</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="document-container">
+            
+            <div id="cover" class="cover-page">
+                <h1>ΗΕΛΙΟΣ 2025</h1>
+                <h2>インターフェース編 マニュアル</h2>
+            </div>
+
+            <div class="attention-box">
+                <p><strong>ご注意</strong></p>
+                <ul class="content-list">
+                    <li>このソフトウェアの著作権は、株式会社日積サーベイにあります。</li>
+                    <li>このソフトウェアおよびマニュアルの一部または全部を無断で使用、複製することはできません。</li>
+                    <li>このソフトウェアおよびマニュアルは、本製品の使用許諾契約書のもとでのみ使用することができます。</li>
+                    <li>このソフトウェアの仕様およびマニュアル記載の内容は、予告なしに変更することがあります。</li>
+                    <li>このソフトウェアおよびマニュアルを運用した結果の影響については、一切責任を負いかねますのでご了承下さい。</li>
+                    <li>Copyright(C) 2005 Nisseki Survey Corporation</li>
+                </ul>
+            </div>
+
+            <!-- 第1章 -->
+            <section id="ch1">
+                <h2>第1章 概要</h2>
+                <h3 id="sec1-1">1.1 インターフェースの概要</h3>
+                <p>インターフェース機能は、HEΛΙΟΣデータと外部システムとの連携を行うためのデータ作成や、外部データの取り込みを目的とする機能群です。</p>
+                <p>HEΛΙΟΣでは、作成した演算結果や内訳明細データを「CSV形式」「Excel形式」「BCS形式」「RIBC形式」など、さまざまな汎用フォーマットに変換して出力（エクスポート）することができます。また、外部のCADソフト（BIMソフト）や構造計算ソフト、Excel等で作成されたデータをHEΛΙΟΣに取り込む（インポート）機能も備えています。</p>
+                <ul class="content-list">
+                    <li><strong>出力変換機能：</strong> 集計表、内訳明細書、各工種データなどを外部で二次利用するための変換。</li>
+                    <li><strong>入力変換機能：</strong> 外部データの属性、数量、仕様を取り込み、積算入力の省力化を図る機能。</li>
+                </ul>
+            </section>
+
+            <!-- 第2章 -->
+            <section id="ch2">
+                <h2>第2章 CSV形式</h2>
+                <p>各演算印刷の集計表や内訳明細データを、汎用的なデータ形式であるCSV（Comma Separated Values）形式で出力します。出力されたファイルは、表計算ソフトや他社システムでの集計・加工に利用できます。</p>
+
+                <h3 id="sec2-1">2.1 躯体 CSV出力変換</h3>
+                <p>躯体演算で算出された集計データをCSV形式で出力します。出力対象となる項目は、コンクリート、型枠、鉄筋、鉄骨鉄筋など、躯体に関する全項目が含まれます。</p>
+                <ul class="content-list">
+                    <li><strong>出力設定：</strong> 棟区分ごとの出力、または全棟を合算した全体集計としての出力が選択可能です。</li>
+                    <li><strong>出力項目：</strong> 部位名称、材料名称、規格、寸法、単位、数量などがカンマ区切りで書き出されます。</li>
+                </ul>
+
+                <h3 id="sec2-2">2.2 鉄骨 CSV出力変換</h3>
+                <p>鉄骨演算による集計結果をCSV出力します。鋼材の材質、形状、寸法ごとの重量やピース数、塗装面積などが対象となります。</p>
+
+                <h3 id="sec2-3">2.3 仕上 CSV出力変換</h3>
+                <p>内部仕上、外部仕上に関する集計結果を出力します。部屋ごとの仕上数量や、部位（床・幅木・壁・天井など）ごとの集計データを出力可能です。</p>
+
+                <h3 id="sec2-4">2.4 建具 CSV出力変換</h3>
+                <p>建具記号ごとの寸法、仕様（枠、扉、ガラス、金物等）、数量の集計表をCSV出力します。</p>
+
+                <h3 id="sec2-5">2.5 汎用 CSV出力変換</h3>
+                <p>躯体・鉄骨・仕上・建具以外の汎用項目として作成された積算データの集計結果を出力します。</p>
+
+                <h3 id="sec2-6">2.6 工種別/部分別明細 CSV出力（自由形式）</h3>
+                <p>内訳明細データ（工種別、または部分別）を、任意の書式設定でCSV出力する機能です。</p>
+                <ul class="content-list">
+                    <li><strong>レイアウト設定：</strong> 項目（名称、寸法、数量、単位、単価、金額、備考など）の出力順序を自由に設定できます。</li>
+                    <li><strong>上段・下段指定：</strong> 1つのレコードを2行に分けて出力するなどの複雑なレイアウトにも対応します。</li>
+                    <li><strong>単位変換機能：</strong> 出力時にHEΛΙΟΣ内部の単位と異なる単位へ自動で変換する機能を持たせることができます。</li>
+                </ul>
+
+                <h3 id="sec2-7">2.7 BCS形式・BCS互換形式</h3>
+                <p>「建築数量積算データ交換標準（BCS形式）」に基づくデータ変換（出力・入力）を行います。他社積算ソフトや見積システムとのデータ交換に必須の機能です。</p>
+                <ul class="content-list">
+                    <li><strong>必須情報の設定：</strong> 情報区分、データ処理No、発注者コード、受注者コード、工事コードなどのヘッダ情報が必要です。</li>
+                    <li><strong>ファイル構成：</strong> 変換時は「全体情報中間ファイル（cih〜）」と「明細情報中間ファイル（cim〜）」の複数ファイル構成となります。</li>
+                    <li><strong>科目・部位の関連付け：</strong> HEΛΙΟΣ独自の科目体系と、BCS標準コードとをマッピング（関連付け）させる設定画面が用意されています。</li>
+                </ul>
+
+                <h3 id="sec2-8">2.8 RIBC形式出力</h3>
+                <p>一般財団法人 建築コスト管理システム研究所が提供する「公共建築数量積算システム（RIBC）」と連動するための『内訳書数量データ交換書式』に変換します。</p>
+                <div class="alert">
+                    <strong>RIBC連携の仕様・制限事項</strong>
+                    <p>・<strong>階層の制限：</strong> RIBCは3階層（科目・中科目・細目等）までの対応となるため、HEΛΙΟΣ側で4階層以上で作成したデータは連携エラーとなります。</p>
+                    <p>・<strong>行属性：</strong> 出力データはすべてRIBC上で「ワープロ行」として取り込まれます。</p>
+                    <p>・<strong>文字数調整：</strong> RIBCの文字数制限（細目名称16byte等）に合わせ、HEΛΙΟΣの名称（30byte）は自動的に分割または調整されて出力されます。</p>
+                    <p>・<strong>数量丸め：</strong> 明細の数量は小数点以下2桁に四捨五入されて出力されます。</p>
+                </div>
+
+                <h3 id="sec2-9">2.9 差分集計</h3>
+                <p>設計変更などに伴う数量の増減を把握するため、変更前と変更後のデータを比較し、その差分をCSV出力する機能です。</p>
+                <ul class="content-list">
+                    <li><strong>運用方法：</strong> 「棟区分」を利用します。例えば、棟区分1に元データ、棟区分2に変更後データを設定し、両者を比較する設定を行います。</li>
+                    <li><strong>出力内容：</strong> 元数量、変更後数量、増減数量、増減率（％）が出力されます。数量変動が「0」の項目を除外するフィルタ機能も備えています。</li>
+                </ul>
+            </section>
+
+            <!-- 第3章 -->
+            <section id="ch3">
+                <h2>第3章 Excel形式</h2>
+                <p>汎用性の高いMicrosoft Excel（.xls / .xlsx形式）を利用して、明細データの入出力や、仕上表の取り込みを行います。</p>
+
+                <h3 id="sec3-1">3.1 工種別明細 Excel形式出力・入力</h3>
+                <p>内訳明細データをExcelの雛形ファイルを用いて出力、またはExcelで作成された内訳データをHEΛΙΟΣに取り込む機能です。</p>
+                <ul class="content-list">
+                    <li><strong>数式埋め込み出力：</strong> Excel出力時に、金額欄に「数量 × 単価」の数式や、小計・合計欄に「SUBTOTAL関数」を自動で書き込むことが可能です。これにより、Excel上で単価調整を行った際に金額が自動計算されます。</li>
+                    <li><strong>入力の制限：</strong> 取込用のExcelシートには、内訳明細データと別紙（代価）データを同一シート内に混在させることはできません。また、ファイルの全シートが同一のフォーマット構成である必要があります。</li>
+                </ul>
+
+                <h3 id="sec3-3">3.3 定尺換算出力変換</h3>
+                <p>躯体演算で集計された鉄筋重量（t）を、市場に流通している鉄筋の定尺長さ（3.5m〜12.0mなど）に換算し、「本数」による集計表として出力する機能です。</p>
+                <ul class="content-list">
+                    <li><strong>設定パラメータ：</strong> 最小定尺長さ、最大定尺長さ、刻みピッチを小数点以下2桁で設定し、各長さに振り分けます。</li>
+                    <li><strong>目的：</strong> 鉄筋の概算発注時の目安として利用します（※実際の配筋時の継手位置や定着を考慮した割付計算ではありません）。</li>
+                </ul>
+
+                <h3 id="sec3-4">3.4 仕上表入力変換</h3>
+                <p>外部（Excel等）で作成された「室仕上表」データを取り込み、HEΛΙΟΣ内部の部屋仕上データとして自動生成します。</p>
+                <ul class="content-list">
+                    <li><strong>未登録材料の自動生成：</strong> 取り込んだ仕上表にHEΛΙΟΣに未登録の仕上材料名が存在した場合、指定した科目に自動的に材料定義を作成して割り当てる機能があります。</li>
+                    <li><strong>BIM・CADソフト対応：</strong> 各種CADから出力されたExcel形式に合わせた取込設定が可能です。
+                        <ul>
+                            <li><strong>GLOOBE：</strong> 階ごとにシートが分かれて出力されるため、「階ごとにシート分け」設定を使用します。</li>
+                            <li><strong>Revit / ArchiCAD：</strong> 全階のデータが1シートにまとめて出力されるため、「1シート内」設定を使用し、対象シート名を指定します。</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 第4章 -->
+            <section id="ch4">
+                <h2>第4章 IFC形式</h2>
+                <h3 id="sec4">IFC・BIM連携について</h3>
+                <p>BIM（Building Information Modeling）ソフトウェアとの連携を目的として、3次元建物モデルの標準データ形式である「IFC（Industry Foundation Classes）」形式のデータを取り込みます。</p>
+                <p>IFCデータから、建物の階情報、空間（部屋）の形状・面積情報、壁や柱・梁などの部材属性（寸法、位置、材料名称など）を読み込み、HEΛΙΟΣの積算モデルとして変換します。これにより、図面からの拾い出し作業を大幅に削減することが可能です。</p>
+                <ul class="content-list">
+                    <li><strong>連携確認済みソフトウェア：</strong> GLOOBE（福井コンピュータ）、ArchiCAD（グラフィソフト）、Revit（オートデスク）など。</li>
+                    <li><strong>注意点：</strong> BIMモデルの入力ルール（モデリングの精度）によっては、積算上必要な情報が不足する場合があります。取り込み後はHEΛΙΟΣ側でのデータ補完・確認作業が必要です。</li>
+                </ul>
+            </section>
+
+            <!-- 第5章 -->
+            <section id="ch5">
+                <h2>第5章 ST-Bridge形式</h2>
+                <h3 id="sec5">ST-Bridge・構造計算連携について</h3>
+                <p>日本国内の建築構造分野における標準データフォーマット「ST-Bridge（一般社団法人IAI日本・構造分科会策定）」に対応しています。IFC形式よりも日本の構造設計の実務に即しており、通り芯、部材の配置情報から、断面符号、配筋情報まで詳細なデータ連携が可能です。</p>
+                
+                <p>構造計算ソフトや一貫構造計算ソフトで作成されたデータをHEΛΙΟΣの躯体データとしてダイレクトに取り込むことで、躯体積算の正確性向上と入力手間の削減を実現します。</p>
+                
+                <table border="1">
+                    <tr>
+                        <th>連携方向</th>
+                        <th>ST-Bridge バージョン</th>
+                        <th>主な対応・連携ソフトウェア</th>
+                    </tr>
+                    <tr>
+                        <td><strong>入力連携（取込）</strong></td>
+                        <td>Ver 1.0 〜 Ver 2.1</td>
+                        <td>Super Build / SS3, Super Build / SS7（ユニオンシステム）<br>
+                            SEIN La CREA（NTTファシリティーズ）<br>
+                            BUILD一貫（構造ソフト）<br>
+                            構造モデラー+NBUS7、SNAP（構造システム）<br>
+                            SIRBIM（ソフトウェアセンター）<br>
+                            TP-PLANNER（コミュニケーションシステム）<br>
+                            BI Structure（U'sFactory）
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>出力連携（書出）</strong></td>
+                        <td>Ver 1.4, Ver 2.0</td>
+                        <td>SIRBIM<br>
+                            SIRCAD（※Ver 2.0出力時のみブレース項目の連携が可能）
+                        </td>
+                    </tr>
+                </table>
+            </section>
+
+            <div class="footer">
+                <p>Copyright(C) 2005 Nisseki Survey Corporation. All Rights Reserved.</p>
+                <p>本書は「HEΛΙΟΣ 2025 インターフェース編」マニュアルに準拠して作成されたWEB用ドキュメントです。</p>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
